@@ -1,0 +1,5 @@
+{
+  "content": "Stripe revenue this week was $99 from a single subscription charge, leaving $125 available — roughly 1.3 weeks of runway at the current pace. With only one transaction and no QuickBooks entries, CAC cannot be calculated and no LTV cohort signal exists yet. The priority this week is to record the $99 charge in QuickBooks, tag the customer acquisition channel, and set up a recurring revenue schedule so that next Monday we can measure CAC and start tracking 30-day retention for the first subscriber cohort. — Helm CFO",
+  "latencyMs": 4200,
+  "model": "live"
+}

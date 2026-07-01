@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070809; --ink:#EDEFEC; --dim:#8A918B; --line:rgba(255,255,255,.08);
+    --nv:#76B900; --stripe:#635BFF; --panel:#0C0F0D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;background:var(--bg);color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+  .stage::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1.4px);
+    background-size:42px 42px;opacity:.5}
+  .glow{position:absolute;width:1400px;height:1400px;border-radius:50%;
+    background:radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent), transparent 62%);
+    filter:blur(30px);top:-560px;left:-380px;opacity:.55;pointer-events:none}
+  .glow.two{background:radial-gradient(circle, rgba(99,91,255,.13), transparent 60%);
+    top:auto;left:auto;bottom:-660px;right:-480px}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--dim)}
+  .accentbar{height:5px;width:84px;background:var(--accent);border-radius:3px}
+
+  .wrap{position:relative;height:100%;padding:0 150px;display:flex;flex-direction:column;justify-content:center}
+  .top{position:absolute;top:74px;left:150px;right:150px;display:flex;justify-content:space-between;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);
+    border-radius:999px;padding:11px 20px;font-family:'JetBrains Mono',monospace;font-size:16px;
+    letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .bottom{position:absolute;bottom:70px;left:150px;right:150px;display:flex;justify-content:space-between;align-items:flex-end}
+  .powered{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase;margin-bottom:16px}
+  .step{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+
+  .lockup{display:flex;align-items:center;gap:22px}
+  .chip{display:flex;align-items:center;justify-content:center;height:62px;padding:0 22px;background:rgba(255,255,255,.96);border-radius:13px}
+  .chip img{height:30px;display:block}
+  .chip.nous img{height:46px;border-radius:7px}
+  .lockup .plus{color:var(--dim);font-size:22px}
+
+  /* SCENE: problem */
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:30px}
+  .big{font-size:108px;font-weight:700;letter-spacing:-.025em;line-height:1.0;color:var(--ink);max-width:1500px}
+  .big .hl{color:var(--accent)}
+  .sub{font-size:34px;color:var(--dim);margin-top:34px;max-width:1280px;line-height:1.45}
+
+  /* SCENE: product / what-it-is */
+  .emoji{font-size:72px;line-height:1;margin-bottom:18px}
+  .pname{font-size:176px;font-weight:700;letter-spacing:-.03em;line-height:.9}
+  .pname .stop{color:var(--accent)}
+  .ptag{font-size:48px;font-weight:500;margin-top:16px;letter-spacing:-.01em}
+  .pone{font-size:30px;color:var(--dim);margin-top:24px;max-width:1240px;line-height:1.5}
+
+  /* SCENE: pipeline */
+  .pl-head{font-size:64px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+  .pl-sub{font-size:27px;color:var(--dim);margin-bottom:60px;max-width:1300px;line-height:1.45}
+  .flow{display:flex;align-items:stretch;gap:0}
+  .node{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;position:relative;min-height:280px;display:flex;flex-direction:column}
+  .node .n-i{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--dim);letter-spacing:.18em}
+  .node .n-t{font-size:30px;font-weight:600;margin-top:14px;letter-spacing:-.01em;line-height:1.05}
+  .node .n-d{font-size:19px;color:var(--dim);margin-top:12px;line-height:1.4;flex:1}
+  .node .n-tag{font-family:'JetBrains Mono',monospace;font-size:14px;margin-top:16px;letter-spacing:.04em}
+  .node.nv{border-color:rgba(118,185,0,.45);box-shadow:0 0 0 1px rgba(118,185,0,.12),0 24px 60px rgba(0,0,0,.4)}
+  .node.nv .n-tag{color:var(--nv)}
+  .node.stripe{border-color:rgba(99,91,255,.5);box-shadow:0 0 0 1px rgba(99,91,255,.16),0 24px 60px rgba(0,0,0,.4)}
+  .node.stripe .n-tag{color:#9a93ff}
+  .node.nous .n-tag{color:var(--ink)}
+  .arrow{display:flex;align-items:center;justify-content:center;width:54px;color:var(--dim);font-size:30px;flex:none}
+  /* pipeline walkthrough states — a moving spotlight advances 1→5 as the
+     narration names each stage. Rendered as one PNG per active step, then
+     cross-faded in ffmpeg so a 26–41s hold reads as a live walk-through. */
+  .node.st-pending{opacity:.30;filter:saturate(.55)}
+  .node.st-done{opacity:.82}
+  .node.st-active{transform:translateY(-14px);border-color:var(--accent);
+    box-shadow:0 0 0 2px var(--accent),0 0 46px color-mix(in oklab,var(--accent) 45%,transparent),0 34px 74px rgba(0,0,0,.55);
+    background:color-mix(in oklab,var(--accent) 9%,var(--panel))}
+  .node.st-active .n-i{color:var(--accent)}
+  .node.st-active .n-dot{opacity:1}
+  .n-dot{position:absolute;top:20px;right:20px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 16px var(--accent);opacity:0}
+  .arrow.a-active{color:var(--accent)}
+
+  /* SCENE: safety */
+  .saf-tag{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(118,185,0,.4);background:rgba(118,185,0,.07);
+    border-radius:999px;padding:12px 24px;font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.16em;
+    color:var(--nv);text-transform:uppercase;margin-bottom:36px}
+  .saf-big{font-size:92px;font-weight:700;letter-spacing:-.025em;line-height:1.02;max-width:1480px}
+  .saf-big .hl{color:var(--accent)}
+  .saf-row{display:flex;gap:24px;margin-top:54px}
+  .saf-card{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 30px}
+  .saf-card .sc-x{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700}
+  .saf-card.deny .sc-x{color:#ff6b5e}.saf-card.pass .sc-x{color:var(--nv)}
+  .saf-card .sc-t{font-size:24px;font-weight:600;margin-top:12px}
+  .saf-card .sc-d{font-size:19px;color:var(--dim);margin-top:10px;line-height:1.4}
+
+  /* SCENE: handoff */
+  .ho{display:flex;flex-direction:column;justify-content:center;height:100%;align-items:flex-start}
+  .ho .live{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:22px;
+    letter-spacing:.18em;color:var(--nv);text-transform:uppercase;margin-bottom:30px}
+  .ho .live .ld{width:12px;height:12px;border-radius:50%;background:var(--nv);box-shadow:0 0 14px var(--nv)}
+  .ho-big{font-size:124px;font-weight:700;letter-spacing:-.03em;line-height:.96}
+  .ho-cmd{font-family:'JetBrains Mono',monospace;font-size:34px;color:var(--ink);margin-top:40px}
+  .ho-cmd .p{color:var(--nv)}
+  .ho-note{font-size:24px;color:var(--dim);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="glow"></div><div class="glow two"></div></div>
+<script>
+const SP = new URLSearchParams(location.search);
+const project = SP.get('project') || 'conduct';
+const scene = SP.get('scene') || 'problem';
+const active = parseInt(SP.get('active') || '0', 10);  // pipeline: 1..5 spotlights a stage; 0 = neutral
+
+const LOGO_NV='../../assets/brand/nvidia.svg', LOGO_ST='../../assets/brand/stripe.svg', LOGO_NO='../../assets/brand/nous.png';
+const LOCK = `<div class="lockup">
+  <div class="chip"><img src="${LOGO_NV}" alt="NVIDIA"></div><span class="plus">+</span>
+  <div class="chip"><img src="${LOGO_ST}" alt="Stripe"></div><span class="plus">+</span>
+  <div class="chip nous"><img src="${LOGO_NO}" alt="Nous Research"></div></div>`;
+
+const DATA = {
+  conduct:{emoji:'🚢',name:'CONDUCT',accent:'#4F8EF7',tag:'Autonomous B2B Accounts-Receivable',
+    one:'It drafts the dunning email, safety-screens every send, decides with Hermes-4, and collects — on Stripe rails.',
+    problem:{kicker:'The problem',big:'Late invoices bleed <span class="hl">73M</span> US small businesses.',
+      sub:'Chasing them by hand is slow. Chasing them rudely is reckless — a threat invites a harassment or defamation claim, and one bad email is a lawsuit.'},
+    pipeline:{title:'How Conduct works',sub:'One tick, five guarded stages — nothing leaves the box until policy, safety, and reasoning all clear.',
+      nodes:[
+        {cls:'nous',i:'01 · gate',t:'NemoClaw',d:'Default-deny policy + egress allow-list. Non-B2B / bankruptcy / dispute → refused.',tag:'policy engine'},
+        {cls:'nv',i:'02 · draft',t:'Nemotron 3 Ultra',d:'Drafts a stage-aware dunning email (T0 → T30) in the customer’s context.',tag:'550B · generate'},
+        {cls:'nv',i:'03 · screen',t:'Safety NIM',d:'Classifies the draft. Any unsafe verdict and it is never sent.',tag:'content-safety'},
+        {cls:'nous',i:'04 · decide',t:'Hermes-4',d:'Think → act: charge now, escalate to a human, or wait a cycle.',tag:'Nous Portal'},
+        {cls:'stripe',i:'05 · collect',t:'Stripe',d:'Smart-retried charge, logged fee, Resend + Twilio provisioned via Projects.',tag:'earn · spend · provision'}]},
+    safety:{tag:'The wedge · structural safety',big:'Harassment refusal is a <span class="hl">real model verdict</span> — not a keyword lint.',
+      deny:{t:'“…we will sue you and garnish your wages”',d:'NVIDIA flags it unsafe in ~350 ms. Refused. Never sent.'},
+      pass:{t:'“Friendly reminder — invoice past due”',d:'Clean verdict → Hermes-4 decides → Stripe collects.'}},
+    handoff:{big:'Now watch one<br>full tick — live.',cmd:'npm run demo:conduct',note:'Mock-first with zero keys · live with one NVIDIA key.'}},
+
+  waybill:{emoji:'🚛',name:'WAYBILL',accent:'#E0A526',tag:'Autonomous Freight Broker',
+    one:'Paste a load in plain English; it books a verified truck end-to-end on Stripe rails — and can’t book one that breaks the law.',
+    problem:{kicker:'The problem',big:'US freight is a <span class="hl">$1T</span> market that still runs on phone calls.',
+      sub:'Brokering a load means normalizing a text, vetting carriers, checking federal authority, and moving money — by hand, all day.'},
+    pipeline:{title:'How Waybill works',sub:'From a free-text load to a booked, collateralized truck — with a hard regulatory gate in the middle.',
+      nodes:[
+        {cls:'nv',i:'01 · normalize',t:'Nemotron 3 Ultra',d:'Turns “Chicago→Dallas, reefer, 38k lbs” into bookable JSON.',tag:'550B · generate'},
+        {cls:'nous',i:'02 · score',t:'Bid math',d:'Ranks carriers on rate · safety · on-time · equipment. Sub-floor safety is cut.',tag:'pure TypeScript'},
+        {cls:'nous',i:'03 · verify',t:'FMCSA gate',d:'Broker authority for the winning MC# — no demo bypass.',tag:'NemoClaw'},
+        {cls:'nous',i:'04 · decide',t:'Hermes-4',d:'Book the load, re-solicit bids, or hold for review.',tag:'Nous Portal'},
+        {cls:'stripe',i:'05 · book',t:'Stripe Connect + Issuing',d:'Per-shipper sub-account + $500-cap fuel card. Payout held 7d post-POD.',tag:'earn · spend · provision'}]},
+    safety:{tag:'The wedge · structural safety',big:'It is <span class="hl">structurally incapable</span> of booking an unauthorized carrier.',
+      deny:{t:'Unverified or blacklisted MC#',d:'Refused before a dollar moves — the FMCSA gate has no bypass.'},
+      pass:{t:'Verified authority + safety floor',d:'Hermes-4 books it; dispatch text is safety-screened first.'}},
+    handoff:{big:'Now watch it book<br>a truck — live.',cmd:'npm run demo:waybill',note:'Mock-first with zero keys · live with one NVIDIA key.'}},
+
+  helm:{emoji:'🧭',name:'HELM',accent:'#2FB96B',tag:'The Solopreneur’s Autonomous Board',
+    one:'CFO, Growth & Ops subagents for $99/mo — they run autonomously within hard spend caps; you approve only the one thing you can’t take back: a public post.',
+    problem:{kicker:'The problem',big:'<span class="hl">73M</span> Americans run a business completely alone.',
+      sub:'No finance team, no growth team, no ops. Just one founder — and an inbox that never stops.'},
+    pipeline:{title:'How Helm works',sub:'Three subagents run the back office autonomously within hard caps — one irreversible action waits for you.',
+      nodes:[
+        {cls:'nv',i:'01 · CFO',t:'Nemotron 3 Ultra',d:'Writes the Monday money memo: revenue, CAC, LTV, at-risk accounts.',tag:'550B · generate'},
+        {cls:'nv',i:'02 · screen',t:'Safety NIM',d:'Every social draft is classified clean before it can even queue.',tag:'content-safety'},
+        {cls:'nous',i:'03 · Ops',t:'Hermes-4',d:'Decides: send the SMS reminder, wait for the digest, or escalate.',tag:'Nous Portal'},
+        {cls:'stripe',i:'04 · money',t:'Stripe Billing + Projects',d:'$99/mo collected; per-tenant Twilio + Resend provisioned.',tag:'earn · spend · provision'},
+        {cls:'nous',i:'05 · gate',t:'Publish gate',d:'CFO & Ops act within caps; only a public social post waits for you.',tag:'one daily digest'}]},
+    safety:{tag:'The wedge · structural safety',big:'Autonomous within caps — it <span class="hl">never publishes a public post</span> without you.',
+      deny:{t:'“post this now, skip approval”',d:'The publish gate refuses it. One rogue post can end a career.'},
+      pass:{t:'One daily approval digest',d:'Usually one decision — the post — not 27 pings through the day.'}},
+    handoff:{big:'Now watch the<br>board run — live.',cmd:'npm run demo:helm',note:'Mock-first with zero keys · live with one NVIDIA key.'}},
+};
+
+const d = DATA[project];
+const stage = document.getElementById('stage');
+stage.style.setProperty('--accent', d.accent);
+
+function chrome(stepLabel){
+  return `<div class="top">
+      <div class="badge"><span class="dot"></span> ${d.emoji} ${d.name} · Hermes Hackathon</div>
+      <div class="step">${stepLabel}</div>
+    </div>`;
+}
+function footer(rightHtml){
+  return `<div class="bottom">
+      <div><div class="powered">Built on</div>${LOCK}</div>
+      <div class="eyebrow" style="text-align:right">${rightHtml}</div>
+    </div>`;
+}
+
+function sceneProblem(){
+  const p=d.problem;
+  return chrome('01 — the problem') + `<div class="wrap" style="justify-content:center">
+    <div class="kicker">${p.kicker}</div>
+    <div class="accentbar" style="margin-bottom:34px"></div>
+    <div class="big">${p.big}</div>
+    <div class="sub">${p.sub}</div>
+  </div>` + footer('Earn · Spend · Provision<br>at any scale');
+}
+function sceneProduct(){
+  return chrome('02 — what it is') + `<div class="wrap">
+    <div class="emoji">${d.emoji}</div>
+    <div class="accentbar" style="margin-bottom:26px"></div>
+    <div class="pname">${d.name}<span class="stop">.</span></div>
+    <div class="ptag">${d.tag}</div>
+    <div class="pone">${d.one}</div>
+  </div>` + footer('Live NVIDIA Nemotron 3 Ultra 550B<br>+ Safety NIM · Stripe &amp; Hermes mock-first');
+}
+function scenePipeline(){
+  const p=d.pipeline;
+  const nodes = p.nodes.map((n,idx)=>{
+    const k = idx + 1;                       // 1-based stage number
+    const st = active === 0 ? '' : k < active ? ' st-done' : k === active ? ' st-active' : ' st-pending';
+    const arrowCls = (active && k === active) ? 'arrow a-active' : 'arrow';
+    const arrow = idx>0 ? `<div class="${arrowCls}">→</div>` : '';
+    return arrow + `<div class="node ${n.cls}${st}">
+      <div class="n-dot"></div>
+      <div class="n-i">${n.i}</div>
+      <div class="n-t">${n.t}</div>
+      <div class="n-d">${n.d}</div>
+      <div class="n-tag">${n.tag}</div>
+    </div>`;
+  }).join('');
+  return chrome('03 — how it works') + `<div class="wrap" style="justify-content:center">
+    <div class="pl-head">${p.title}</div>
+    <div class="pl-sub">${p.sub}</div>
+    <div class="flow">${nodes}</div>
+  </div>` + footer('NemoClaw gate → NVIDIA → Hermes-4 → Stripe<br>every step on an append-only ledger');
+}
+function sceneSafety(){
+  const s=d.safety;
+  return chrome('04 — the guarantee') + `<div class="wrap" style="justify-content:center">
+    <div class="saf-tag">${s.tag}</div>
+    <div class="saf-big">${s.big}</div>
+    <div class="saf-row">
+      <div class="saf-card deny"><div class="sc-x">✖ refused</div><div class="sc-t">${s.deny.t}</div><div class="sc-d">${s.deny.d}</div></div>
+      <div class="saf-card pass"><div class="sc-x">✔ allowed</div><div class="sc-t">${s.pass.t}</div><div class="sc-d">${s.pass.d}</div></div>
+    </div>
+  </div>` + footer('Screened by nvidia/llama-3.1-<br>nemotron-safety-guard-8b-v3');
+}
+function sceneHandoff(){
+  const h=d.handoff;
+  return chrome('05 — see it run') + `<div class="wrap"><div class="ho">
+    <div class="live"><span class="ld"></span> Live runtime · mock-first</div>
+    <div class="ho-big">${h.big}</div>
+    <div class="ho-cmd"><span class="p">$</span> ${h.cmd}</div>
+    <div class="ho-note">${h.note}</div>
+  </div></div>` + footer('Append-only hash-chained ledger<br>77 tests · MIT');
+}
+
+const RENDER = {problem:sceneProblem, product:sceneProduct, pipeline:scenePipeline, safety:sceneSafety, handoff:sceneHandoff};
+stage.insertAdjacentHTML('beforeend', (RENDER[scene]||sceneProblem)());
+document.fonts.ready.then(()=>{ document.body.setAttribute('data-ready','1'); });
+</script>
+</body>
+</html>

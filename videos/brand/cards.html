@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070809; --ink:#EDEFEC; --dim:#8A918B; --line:rgba(255,255,255,.08);
+    --nv:#76B900; --stripe:#635BFF; --panel:#0C0F0D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;background:var(--bg);color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+  /* texture: faint dot grid + green glow, NOT a purple gradient */
+  .stage::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1.4px);
+    background-size:42px 42px;opacity:.5}
+  .glow{position:absolute;width:1400px;height:1400px;border-radius:50%;
+    background:radial-gradient(circle, color-mix(in oklab, var(--accent) 24%, transparent), transparent 62%);
+    filter:blur(30px);top:-520px;left:-360px;opacity:.6;pointer-events:none}
+  .glow.two{background:radial-gradient(circle, rgba(99,91,255,.14), transparent 60%);top:auto;left:auto;bottom:-640px;right:-460px}
+  mono,.mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--dim)}
+  .accentbar{height:5px;width:84px;background:var(--accent);border-radius:3px}
+
+  /* ---------- sponsor lockup ---------- */
+  .lockup{display:flex;align-items:center;gap:22px}
+  .chip{display:flex;align-items:center;justify-content:center;height:62px;padding:0 22px;
+    background:rgba(255,255,255,.96);border-radius:13px}
+  .chip img{height:30px;display:block}
+  .chip.nous img{height:46px;border-radius:7px}
+  .lockup .plus{color:var(--dim);font-size:22px}
+
+  /* ---------- INTRO ---------- */
+  .intro{display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 150px}
+  .intro .top{position:absolute;top:74px;left:150px;right:150px;display:flex;justify-content:space-between;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);
+    border-radius:999px;padding:11px 20px;font-family:'JetBrains Mono',monospace;font-size:16px;
+    letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .emoji{font-size:64px;line-height:1;margin-bottom:18px}
+  .title{font-size:188px;font-weight:700;letter-spacing:-.03em;line-height:.92;color:var(--ink)}
+  .title .stop{color:var(--accent)}
+  .tagline{font-size:46px;font-weight:500;color:var(--ink);margin-top:18px;letter-spacing:-.01em}
+  .oneliner{font-size:25px;color:var(--dim);margin-top:20px;max-width:1180px;line-height:1.5}
+  .intro .bottom{position:absolute;bottom:70px;left:150px;right:150px;display:flex;justify-content:space-between;align-items:flex-end}
+  .powered{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase;margin-bottom:16px}
+
+  /* ---------- FRAME (wrapper around the terminal video) ---------- */
+  .frame-header{position:absolute;top:0;left:0;right:0;height:118px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 58px;border-bottom:1px solid var(--line)}
+  .fh-left{display:flex;align-items:center;gap:20px}
+  .fh-left .pdot{width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+  .fh-name{font-size:34px;font-weight:700;letter-spacing:.01em}
+  .fh-tag{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim);letter-spacing:.12em;
+    border-left:1px solid var(--line);padding-left:20px;text-transform:uppercase}
+  .fh-right{display:flex;align-items:center;gap:18px}
+  .live{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:15px;
+    letter-spacing:.16em;color:var(--nv);text-transform:uppercase}
+  .live .ld{width:9px;height:9px;border-radius:50%;background:var(--nv);box-shadow:0 0 12px var(--nv)}
+  .minichip{display:flex;align-items:center;height:44px;padding:0 14px;background:rgba(255,255,255,.95);border-radius:9px}
+  .minichip img{height:20px}
+  .minichip.nous img{height:30px;border-radius:5px}
+
+  /* window */
+  .window{position:absolute;left:360px;top:150px;width:1200px;height:862px;
+    background:#0b0e0c;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;
+    box-shadow:0 50px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(118,185,0,.10)}
+  .titlebar{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;
+    background:#0f1311;border-bottom:1px solid rgba(255,255,255,.08)}
+  .tl{width:13px;height:13px;border-radius:50%}
+  .tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
+  .titlebar .name{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--dim);margin-left:12px}
+  .titlebar .right{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--nv)}
+  .screen{width:1200px;height:818px;background:#0b0e0c} /* video overlays here (360,194) */
+
+  .frame-footer{position:absolute;bottom:0;left:0;right:0;height:60px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 58px;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--dim)}
+  .frame-footer b{color:var(--ink);font-weight:500}
+
+  /* ---------- OUTRO ---------- */
+  .outro{display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 150px}
+  .outro .ohead{display:flex;align-items:center;gap:20px;margin-bottom:36px}
+  .outro .oname{font-size:78px;font-weight:700;letter-spacing:-.02em}
+  .kpis{display:flex;flex-direction:column;gap:18px;margin-bottom:46px}
+  .kpi{display:flex;align-items:center;gap:20px;font-size:30px}
+  .kpi .k{width:13px;height:13px;border-radius:3px;background:var(--accent);flex:none}
+  .kpi .km{font-family:'JetBrains Mono',monospace;color:var(--ink)}
+  .cta{display:flex;align-items:center;gap:18px;font-family:'JetBrains Mono',monospace;font-size:26px;margin-bottom:8px}
+  .cta .prompt{color:var(--nv)}.cta .cmd{color:var(--ink)}
+  .repo{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--dim)}
+  .outro .bottom{position:absolute;bottom:70px;left:150px;right:150px;display:flex;justify-content:space-between;align-items:flex-end}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script>
+const SP = new URLSearchParams(location.search);
+const surface = SP.get('surface') || 'intro';
+const project = SP.get('project') || 'conduct';
+
+const DATA = {
+  conduct:{emoji:'🚢',name:'CONDUCT',accent:'#4F8EF7',
+    tagline:'Autonomous B2B Accounts-Receivable',
+    one:'It drafts the dunning email, safety-gates every send, and collects — structurally incapable of harassing your customer.',
+    termtag:'b2b-ar agent',cmd:'npm run demo:conduct',
+    kpis:['$2,473 recovered  ·  97% margin','Harassment refused by NVIDIA in ~250 ms','0 unsafe emails ever sent']},
+  waybill:{emoji:'🚛',name:'WAYBILL',accent:'#E0A526',
+    tagline:'Autonomous Freight Broker',
+    one:'Paste a load in plain English; it books a verified truck end-to-end on Stripe rails — and can’t book one that breaks the law.',
+    termtag:'freight broker',cmd:'npm run demo:waybill',
+    kpis:['$2,862 load  ·  3% platform margin','FMCSA authority verified structurally','Unverified + blacklisted carriers blocked']},
+  helm:{emoji:'🧭',name:'HELM',accent:'#2FB96B',
+    tagline:'The Solopreneur’s Autonomous Board',
+    one:'CFO, Growth & Ops subagents for $99/mo — they work 24/7, and you keep the final say on every post and every dollar.',
+    termtag:'solopreneur board',cmd:'npm run demo:helm',
+    kpis:['$99/mo MRR  ·  99% margin  ·  3 subagents','Default-deny on every social publish','One daily approval digest, not 27 pings']},
+};
+const d = DATA[project];
+const stage = document.getElementById('stage');
+stage.style.setProperty('--accent', d.accent);
+
+const LOCK = `
+  <div class="lockup">
+    <div class="chip"><img src="../../assets/brand/nvidia.svg" alt="NVIDIA"></div>
+    <span class="plus">+</span>
+    <div class="chip"><img src="../../assets/brand/stripe.svg" alt="Stripe"></div>
+    <span class="plus">+</span>
+    <div class="chip nous"><img src="../../assets/brand/nous.png" alt="Nous Research"></div>
+  </div>`;
+const MINILOCK = `
+  <div class="minichip"><img src="../../assets/brand/nvidia.svg"></div>
+  <div class="minichip"><img src="../../assets/brand/stripe.svg"></div>
+  <div class="minichip nous"><img src="../../assets/brand/nous.png"></div>`;
+
+function intro(){
+  return `<div class="glow"></div><div class="glow two"></div>
+  <div class="intro">
+    <div class="top">
+      <div class="badge"><span class="dot"></span> Hermes · Accelerated Business Hackathon</div>
+      <div class="eyebrow">earn · spend · provision</div>
+    </div>
+    <div class="emoji">${d.emoji}</div>
+    <div class="accentbar" style="margin-bottom:26px"></div>
+    <div class="title">${d.name}<span class="stop">.</span></div>
+    <div class="tagline">${d.tagline}</div>
+    <div class="oneliner">${d.one}</div>
+    <div class="bottom">
+      <div><div class="powered">Built on</div>${LOCK}</div>
+      <div class="eyebrow" style="text-align:right">Real Nemotron 3 Ultra 550B<br>+ NVIDIA content-safety</div>
+    </div>
+  </div>`;
+}
+function frame(){
+  return `<div class="glow"></div>
+  <div class="frame-header">
+    <div class="fh-left"><span class="pdot"></span><span class="fh-name">${d.name}</span>
+      <span class="fh-tag">${d.tagline}</span></div>
+    <div class="fh-right">
+      <div class="live"><span class="ld"></span> Live · nvidia/llama-3.1-nemotron-safety-guard-8b-v3</div>
+      ${MINILOCK}
+    </div>
+  </div>
+  <div class="window">
+    <div class="titlebar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+      <span class="name">${project} — film cut · ${d.termtag}</span>
+      <span class="right">HERMES RUNTIME</span></div>
+    <div class="screen"></div>
+  </div>
+  <div class="frame-footer">
+    <span>earn · spend · provision — <b>every action gated by NVIDIA content-safety before money moves</b></span>
+    <span>append-only hash-chained ledger</span>
+  </div>`;
+}
+function outro(){
+  return `<div class="glow"></div><div class="glow two"></div>
+  <div class="outro">
+    <div class="ohead"><div class="accentbar"></div><div class="oname">${d.emoji} ${d.name}</div></div>
+    <div class="kpis">${d.kpis.map(k=>`<div class="kpi"><span class="k"></span><span class="km">${k}</span></div>`).join('')}</div>
+    <div class="cta"><span class="prompt">$</span> <span class="cmd">${d.cmd}</span></div>
+    <div class="repo">runs mock-first with zero keys · live with one NVIDIA key</div>
+    <div class="bottom">
+      <div><div class="powered">Built on</div>${LOCK}</div>
+      <div class="eyebrow" style="text-align:right">Hermes Agent<br>Accelerated Business Hackathon</div>
+    </div>
+  </div>`;
+}
+stage.innerHTML = surface==='intro'?intro():surface==='frame'?frame():outro();
+document.fonts.ready.then(()=>{ document.body.setAttribute('data-ready','1'); });
+</script>
+</body>
+</html>

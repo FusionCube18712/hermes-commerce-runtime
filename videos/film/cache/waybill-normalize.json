@@ -1,0 +1,5 @@
+{
+  "content": "{\n  \"origin_zip\": \"60601\",\n  \"dest_zip\": \"75201\",\n  \"equipment\": \"reefer\",\n  \"weight_lbs\": 38000,\n  \"commodity\": \"frozen food\",\n  \"pickup_window\": \"2026-07-01T07:00:00-07:00\",\n  \"linehaul_per_mile\": 3.20\n}",
+  "latencyMs": 3400,
+  "model": "live"
+}

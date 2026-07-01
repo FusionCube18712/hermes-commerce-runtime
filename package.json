@@ -1,0 +1,30 @@
+{
+  "name": "hermes-commerce-runtime",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Three Hermes Agent Hackathon submissions on a shared commerce runtime",
+  "scripts": {
+    "demo:conduct": "tsx conduct/demo.ts",
+    "demo:waybill": "tsx waybill/demo.ts",
+    "demo:helm": "tsx helm/demo.ts",
+    "film:conduct": "tsx videos/film/conduct.ts",
+    "film:waybill": "tsx videos/film/waybill.ts",
+    "film:helm": "tsx videos/film/helm.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "dotenv": "^16.4.5",
+    "nanoid": "^5.0.7",
+    "stripe": "^17.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+out/
+.ledgers/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.hypothesis/
+coverage/
+
+# Internal working artifacts — kept local, never part of the public submission
+docs/COMPETITORS.md
+docs/COUNCIL_REPORT.md
+discord-forum-*.json
+debug_mock.ts
+voice copy.wav
+*.copy.wav
+videos/brand/exp/
+videos/brand/_*.mp4
+videos/_backup_pre_polish/
